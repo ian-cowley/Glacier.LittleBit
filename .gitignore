@@ -1,0 +1,11 @@
+bin/
+obj/
+TestResults/
+*.gltb
+*.eora
+*.gguf
+*.safetensors
+*.tmp
+*.bak
+*.user
+.vs/

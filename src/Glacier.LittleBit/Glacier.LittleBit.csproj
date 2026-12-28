@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsAotCompatible>true</IsAotCompatible>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <Company>Glacier Software</Company>
+    <Product>Glacier .NET 10 Ecosystem</Product>
+    <Description>Standalone sub-1-bit (LittleBit-2) model encoder, .gltb binary container, and zero-PCIe D3D12 GPU inference engine.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <_UseLocalGlacierQuant>false</_UseLocalGlacierQuant>
+    <_UseLocalGlacierQuant Condition="Exists('..\..\..\Glacier.Quant\src\Glacier.Quant\Glacier.Quant.csproj') and '$(UseLocalProjectReferences)' != 'false'">true</_UseLocalGlacierQuant>
+    <DefineConstants Condition="'$(_UseLocalGlacierQuant)' == 'true'">$(DefineConstants);GLACIER_QUANT_LOCAL</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Glacier.Quant\src\Glacier.Quant\Glacier.Quant.csproj" Condition="'$(_UseLocalGlacierQuant)' == 'true'" />
+    <PackageReference Include="Glacier.Quant" Condition="'$(_UseLocalGlacierQuant)' != 'true'" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Vortice.Direct3D12" />
+    <PackageReference Include="Vortice.D3DCompiler" />
+    <PackageReference Include="System.Numerics.Tensors" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Glacier.LittleBit.Tests" />
+    <InternalsVisibleTo Include="glacier-lbit" />
+  </ItemGroup>
+
+</Project>

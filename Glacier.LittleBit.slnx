@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Glacier.LittleBit/Glacier.LittleBit.csproj" />
+    <Project Path="src/Glacier.LittleBit.Cli/Glacier.LittleBit.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Glacier.LittleBit.Tests/Glacier.LittleBit.Tests.csproj" />
+    <Project Path="tests/Glacier.LittleBit.E2ETests/Glacier.LittleBit.E2ETests.csproj" />
+  </Folder>
+</Solution>
