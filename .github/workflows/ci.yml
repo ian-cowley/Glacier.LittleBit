@@ -19,7 +19,11 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     permissions:
       contents: read
       packages: read
@@ -46,14 +50,18 @@ jobs:
             ${{ runner.os }}-nuget-
 
       - name: Setup NuGet sources
+        shell: bash
         run: |
           dotnet nuget add source --name "github-packages" --username "${{ github.repository_owner }}" --password "${{ secrets.GITHUB_TOKEN }}" --store-password-in-clear-text "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" || true
 
       - name: Restore dependencies
+        shell: bash
         run: dotnet restore Glacier.LittleBit.slnx -p:UseLocalProjectReferences=false
 
       - name: Build solution
+        shell: bash
         run: dotnet build Glacier.LittleBit.slnx --configuration Release --no-restore -p:UseLocalProjectReferences=false
 
       - name: Run non-GPU unit tests
+        shell: bash
         run: dotnet test tests/Glacier.LittleBit.Tests/Glacier.LittleBit.Tests.csproj --configuration Release --no-restore --no-build -p:UseLocalProjectReferences=false --filter "Hardware!=Gpu" --blame-hang --blame-hang-dump-type none --blame-hang-timeout 60s
