@@ -68,8 +68,11 @@ public sealed class R4GpuEncoderTests
             Assert.DoesNotContain("WaveReadLane", hlsl, StringComparison.Ordinal);
             Assert.DoesNotContain("uint64_t", hlsl, StringComparison.Ordinal);
 
-            var bytecode = Compiler.Compile(hlsl, "main", "r4test.hlsl", "cs_5_0");
-            Assert.False(bytecode.IsEmpty);
+            if (OperatingSystem.IsWindows())
+            {
+                var bytecode = Compiler.Compile(hlsl, "main", "r4test.hlsl", "cs_5_0");
+                Assert.False(bytecode.IsEmpty);
+            }
         }
     }
 

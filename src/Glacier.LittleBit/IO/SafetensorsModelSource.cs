@@ -120,7 +120,8 @@ public sealed class SafetensorsModelSource : IModelSource
         if (string.IsNullOrWhiteSpace(relativeShardPath) || relativeShardPath.IndexOf('\0') >= 0)
             throw new InvalidDataException("Safetensors shard path cannot be empty or contain null characters.");
 
-        if (Path.IsPathRooted(relativeShardPath))
+        string normalizedRelativePath = relativeShardPath.Replace('\\', '/');
+        if (Path.IsPathRooted(relativeShardPath) || Path.IsPathRooted(normalizedRelativePath) || normalizedRelativePath.StartsWith('/'))
             throw new InvalidDataException($"Safetensors shard path '{relativeShardPath}' must be relative to the model directory.");
 
         string rawBaseFull = Path.GetFullPath(baseDirectory);
@@ -136,7 +137,7 @@ public sealed class SafetensorsModelSource : IModelSource
         string normalizedCanonicalBase = Path.TrimEndingDirectorySeparator(canonicalBaseFull) + Path.DirectorySeparatorChar;
         StringComparison cmp = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
 
-        string fullCandidate = Path.GetFullPath(Path.Combine(normalizedRawBase, relativeShardPath));
+        string fullCandidate = Path.GetFullPath(Path.Combine(normalizedRawBase, normalizedRelativePath));
         if (!fullCandidate.StartsWith(normalizedRawBase, cmp))
             throw new InvalidDataException($"Safetensors shard path '{relativeShardPath}' escapes model directory.");
 
